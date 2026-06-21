@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ญิ๋งอร — ชานมไข่มุก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#f08a8a;
+    --coral-deep:#e9716f;
+    --cream:#fff6ee;
+    --cream-card:#fffaf3;
+    --brown:#4a2f23;
+    --brown-soft:#7a5a47;
+    --gold:#d9a441;
+    --pearl:#2b1c14;
+    --mint:#9ed6c5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Kanit',sans-serif;
+    background:var(--cream);
+    color:var(--brown);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Mali',cursive;}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:var(--coral);
+    box-shadow:0 4px 18px rgba(0,0,0,.08);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+  }
+  .logo{
+    font-family:'Mali',cursive; font-weight:700; font-size:1.5rem;
+    color:#fff; display:flex; align-items:center; gap:8px;
+    letter-spacing:.5px;
+  }
+  .logo span{font-size:1.6rem;}
+  nav ul{list-style:none; display:flex; gap:6px;}
+  nav a{
+    color:#fff; text-decoration:none; font-weight:500; font-size:.98rem;
+    padding:9px 16px; border-radius:999px; transition:.25s;
+    display:inline-block;
+  }
+  nav a:hover, nav a:focus-visible{background:rgba(255,255,255,.22); transform:translateY(-1px);}
+  nav a.active{background:#fff; color:var(--coral-deep); font-weight:600;}
+  .nav-toggle{display:none; background:none; border:0; font-size:1.6rem; color:#fff; cursor:pointer;}
+
+  @media(max-width:780px){
+    nav ul{
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; background:var(--coral);
+      max-height:0; overflow:hidden; transition:max-height .35s ease; gap:0;
+    }
+    nav ul.open{max-height:340px; padding-bottom:10px;}
+    nav a{display:block; border-radius:8px; margin:4px 16px;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,var(--coral) 0%,var(--coral-deep) 55%,#dd6664 100%);
+    overflow:hidden;
+    padding:70px 24px 110px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:radial-gradient(circle, rgba(255,255,255,.16) 3px, transparent 3px);
+    background-size:46px 46px;
+    opacity:.5;
+  }
+  .hero-grid{
+    position:relative; max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center;
+  }
+  .hero-copy .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.2); color:#fff; font-weight:500; font-size:.85rem;
+    padding:6px 16px; border-radius:999px; margin-bottom:18px;
+  }
+  .hero-copy h1{
+    color:#fff; font-size:3.3rem; line-height:1.18; text-shadow:0 4px 14px rgba(0,0,0,.12);
+  }
+  .hero-copy h1 .accent{color:#fff3c4;}
+  .hero-copy p{
+    color:rgba(255,255,255,.92); font-size:1.12rem; max-width:480px; margin:20px 0 30px; line-height:1.7;
+  }
+  .hero-btns{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    border:none; cursor:pointer; font-family:'Kanit'; font-weight:600; font-size:1rem;
+    padding:14px 30px; border-radius:999px; transition:.25s; text-decoration:none; display:inline-block;
+  }
+  .btn-primary{background:var(--gold); color:#3a2515; box-shadow:0 10px 24px rgba(0,0,0,.18);}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 14px 28px rgba(0,0,0,.22);}
+  .btn-outline{background:transparent; color:#fff; border:2px solid rgba(255,255,255,.7);}
+  .btn-outline:hover{background:rgba(255,255,255,.15);}
+
+  /* cup illustration, pure CSS */
+  .cup-stage{position:relative; display:flex; justify-content:center; align-items:flex-end; height:420px;}
+  .pearl-mound{
+    position:absolute; bottom:-10px; width:330px; height:170px;
+    background:radial-gradient(ellipse at center, #f3d9a0, #e9c178 70%);
+    border-radius:50%; filter:blur(.3px);
+  }
+  .pearl-mound::before, .pearl-mound::after{
+    content:""; position:absolute; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fcecc4, #d9a441);
+  }
+  .cup{
+    position:relative; width:190px; z-index:2;
+  }
+  .cup-lid{
+    width:208px; height:38px; margin-left:-9px;
+    background:linear-gradient(180deg,#ffffffcc,#ffffff66);
+    border-radius:50% / 60%;
+    border:2px solid #ffffffaa;
+    backdrop-filter:blur(1px);
+    position:relative; z-index:3;
+  }
+  .straw{
+    position:absolute; top:-86px; left:50%; width:14px; height:120px;
+    background:linear-gradient(90deg,#222,#000,#222);
+    border-radius:8px; transform:rotate(8deg) translateX(-50%); z-index:4;
+  }
+  .cup-body{
+    width:190px; height:230px;
+    background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+    border:2px solid rgba(255,255,255,.55);
+    border-radius:6px 6px 26px 26px;
+    margin-top:-8px;
+    position:relative; overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+  }
+  .milk-tea{
+    position:absolute; left:0; right:0; bottom:0; height:78%;
+    background:linear-gradient(180deg,#d9a865,#b9763a 60%,#8a4f25);
+  }
+  .milk-tea::before{
+    content:""; position:absolute; top:-10px; left:0; right:0; height:18px;
+    background:repeating-linear-gradient(90deg,#e8c590 0 14px, transparent 14px 28px);
+    opacity:.5;
+  }
+  .boba-layer{
+    position:absolute; left:6px; right:6px; bottom:6px; height:46px;
+    display:flex; flex-wrap:wrap; gap:4px; align-content:flex-end;
+  }
+  .boba-layer span{
+    width:13px; height:13px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #4a3120, #16100b 75%);
+  }
+  .cup-label{
+    position:absolute; left:50%; top:46%; transform:translate(-50%,-50%);
+    background:#fffaf2; width:108px; height:108px; border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:0 4px 10px rgba(0,0,0,.12);
+  }
+  .cup-label b{font-family:'Mali'; color:var(--coral-deep); font-size:.95rem; line-height:1.15;}
+  .cup-label small{color:var(--brown-soft); font-size:.6rem; letter-spacing:1px; margin-top:2px;}
+
+  .float-pearl{
+    position:absolute; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#4a3120,#16100b 75%);
+    animation:bob 4.5s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .wave{
+    position:absolute; left:0; right:0; bottom:-2px; line-height:0;
+  }
+
+  /* ===== SECTION SHARED ===== */
+  section{padding:90px 24px;}
+  .section-inner{max-width:1180px; margin:0 auto;}
+  .section-head{text-align:center; max-width:600px; margin:0 auto 56px;}
+  .section-head .eyebrow{
+    color:var(--coral-deep); font-weight:600; letter-spacing:2px; font-size:.82rem; text-transform:uppercase;
+  }
+  .section-head h2{font-size:2.4rem; margin-top:10px; color:var(--brown);}
+  .section-head p{color:var(--brown-soft); margin-top:14px; line-height:1.7;}
+
+  /* MENU */
+  .menu{background:var(--cream);}
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px;
+  }
+  .menu-card{
+    background:var(--cream-card); border-radius:24px; padding:26px;
+    box-shadow:0 10px 30px rgba(74,47,35,.08);
+    transition:.3s; position:relative; border:1px solid #f1e1d2;
+  }
+  .menu-card:hover{transform:translateY(-8px); box-shadow:0 18px 38px rgba(74,47,35,.14);}
+  .mini-cup{
+    width:74px; height:96px; margin:0 auto 18px; position:relative;
+  }
+  .mini-cup .body{
+    width:74px; height:80px; border-radius:6px 6px 18px 18px;
+    border:2px solid #e8cdb4; overflow:hidden; position:relative; background:#fffaf2;
+  }
+  .mini-cup .liquid{position:absolute; left:0;right:0;bottom:0; height:70%;}
+  .mini-cup .lid{width:80px; height:16px; margin-left:-3px; background:#fff; border-radius:50%/60%; border:2px solid #eee; position:relative; z-index:2;}
+  .mini-cup .straw{position:absolute; top:-34px; left:36px; width:6px; height:50px; background:#222; border-radius:4px; transform:rotate(6deg); z-index:3;}
+  .liquid.taro{background:linear-gradient(180deg,#c9a8e0,#8e64ad);}
+  .liquid.matcha{background:linear-gradient(180deg,#b7d98a,#7fae4a);}
+  .liquid.classic{background:linear-gradient(180deg,#d9a865,#8a4f25);}
+  .liquid.brown{background:linear-gradient(180deg,#bb8a55,#5a3a20);}
+  .menu-card h3{font-size:1.25rem; text-align:center; color:var(--brown); margin-bottom:6px;}
+  .menu-card .price{
+    text-align:center; color:var(--coral-deep); font-weight:600; font-size:1.05rem; margin-bottom:10px;
+  }
+  .menu-card p{color:var(--brown-soft); font-size:.92rem; text-align:center; line-height:1.6;}
+  .tag{
+    position:absolute; top:16px; right:16px; background:var(--gold); color:#3a2515;
+    font-size:.68rem; font-weight:600; padding:4px 10px; border-radius:999px;
+  }
+
+  /* STORY */
+  .story{
+    background:#fdeee6;
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  }
+  .story-art{
+    position:relative; height:340px; display:flex; align-items:center; justify-content:center;
+  }
+  .blob{
+    position:absolute; width:300px; height:300px; border-radius:42% 58% 65% 35% / 45% 45% 55% 55%;
+    background:linear-gradient(135deg,var(--coral),var(--gold));
+    opacity:.9;
+  }
+  .story-cat{
+    position:relative; font-size:7rem; filter:drop-shadow(0 10px 16px rgba(0,0,0,.18));
+  }
+  .story-copy .eyebrow{color:var(--coral-deep); font-weight:600; letter-spacing:2px; font-size:.82rem; text-transform:uppercase;}
+  .story-copy h2{font-size:2.2rem; margin:10px 0 18px; color:var(--brown);}
+  .story-copy p{color:var(--brown-soft); line-height:1.85; margin-bottom:14px;}
+  .story-stats{display:flex; gap:34px; margin-top:24px;}
+  .story-stats div b{display:block; font-family:'Mali'; font-size:1.7rem; color:var(--coral-deep);}
+  .story-stats div span{font-size:.85rem; color:var(--brown-soft);}
+
+  /* CUSTOM ORDER */
+  .custom{
+    background:linear-gradient(135deg,#3a2515,#5a3a20);
+    color:#fff; text-align:center; border-radius:32px; max-width:1180px; margin:0 auto;
+    padding:70px 30px; position:relative; overflow:hidden;
+  }
+  .custom::before{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(circle,#ffffff14 2px, transparent 2px);
+    background-size:34px 34px;
+  }
+  .custom h2{font-size:2.2rem; position:relative;}
+  .custom p{color:#f1ddc8; max-width:520px; margin:16px auto 30px; position:relative; line-height:1.7;}
+  .steps{
+    display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-top:40px; position:relative;
+  }
+  .step{
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+    border-radius:18px; padding:22px 20px; width:200px;
+  }
+  .step b{font-family:'Mali'; color:var(--gold); font-size:1.1rem; display:block; margin-bottom:8px;}
+  .step span{font-size:.86rem; color:#f1ddc8; line-height:1.6;}
+
+  /* FOOTER */
+  footer{background:var(--brown); color:#f1ddc8; padding:54px 24px 26px;}
+  .footer-grid{
+    max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;
+  }
+  footer h4{font-family:'Mali'; color:#fff; margin-bottom:14px; font-size:1.1rem;}
+  footer p, footer a{color:#cdb19c; text-decoration:none; font-size:.92rem; line-height:1.9;}
+  footer a:hover{color:#fff;}
+  footer ul{list-style:none;}
+  .footer-bottom{
+    text-align:center; margin-top:40px; padding-top:20px; border-top:1px solid #5a3a20;
+    font-size:.82rem; color:#a98a73;
+  }
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-copy h1{font-size:2.4rem;}
+    .story{grid-template-columns:1fr; text-align:center;}
+    .story-copy .eyebrow, .story-stats{justify-content:center;}
+    .story-stats{justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo"><span>🧋</span> ญิ๋งอร</div>
+    <button class="nav-toggle" id="navToggle" aria-label="เปิดเมนู">☰</button>
+    <nav>
+      <ul id="navList">
+        <li><a href="#home" class="active">หน้าแรก</a></li>
+        <li><a href="#menu">เมนู</a></li>
+        <li><a href="#story">เรื่องราวของเรา</a></li>
+        <li><a href="#custom">สั่งทำพิเศษ</a></li>
+        <li><a href="#contact">ติดต่อเรา</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">🐾 ชงสดใหม่ทุกแก้ว</span>
+      <h1>ญิ๋งอร<br><span class="accent">ชานมไข่มุก</span> หอมนุ่มทุกสัมผัส</h1>
+      <p>ไข่มุกเคี่ยวสดทุกวัน ชาคัดพิเศษ นมข้นหวานมันละมุนลิ้น ดื่มแล้วฟินทุกแก้ว ส่งตรงถึงมือคุณแบบเย็นฉ่ำ</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">สั่งเลยตอนนี้</a>
+        <a href="#custom" class="btn btn-outline">ออกแบบแก้วของคุณ</a>
+      </div>
+    </div>
+    <div class="cup-stage">
+      <div class="pearl-mound"></div>
+      <div class="float-pearl" style="width:16px;height:16px; left:14%; top:30%; animation-delay:.4s;"></div>
+      <div class="float-pearl" style="width:11px;height:11px; right:10%; top:18%; animation-delay:1.2s;"></div>
+      <div class="float-pearl" style="width:13px;height:13px; right:18%; top:55%; animation-delay:.8s;"></div>
+      <div class="cup">
+        <div class="straw"></div>
+        <div class="cup-lid"></div>
+        <div class="cup-body">
+          <div class="milk-tea"></div>
+          <div class="boba-layer">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="cup-label"><b>BUBBLE<br>TEA</b><small>FRESHLY MADE</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">เมนูแนะนำ</span>
+      <h2>เลือกแก้วโปรดของคุณ</h2>
+      <p>ทุกแก้วชงสดตามออเดอร์ ปรับความหวาน-ความเข้มข้นได้ตามใจ</p>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <span class="tag">ขายดี</span>
+        <div class="mini-cup">
+          <div class="straw"></div>
+          <div class="lid"></div>
+          <div class="body"><div class="liquid classic"></div></div>
+        </div>
+        <h3>ชานมไข่มุกคลาสสิก</h3>
+        <div class="price">฿49</div>
+        <p>ชาดำเข้มข้น นมข้นหวานละมุน ไข่มุกเหนียวนุ่ม</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="mini-cup">
+          <div class="straw"></div>
+          <div class="lid"></div>
+          <div class="body"><div class="liquid taro"></div></div>
+        </div>
+        <h3>ทาโร่มิลค์</h3>
+        <div class="price">฿55</div>
+        <p>เผือกหอมหวานธรรมชาติ เนื้อเนียนข้น</p>
+      </div>
+
+      <div class="menu-card">
+        <span class="tag">แนะนำ</span>
+        <div class="mini-cup">
+          <div class="straw"></div>
+          <div class="lid"></div>
+          <div class="body"><div class="liquid matcha"></div></div>
+        </div>
+        <h3>มัทฉะลาเต้</h3>
+        <div class="price">฿59</div>
+        <p>ชาเขียวเกียวโตแท้ รสกลมกล่อมไม่ขม</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="mini-cup">
+          <div class="straw"></div>
+          <div class="lid"></div>
+          <div class="body"><div class="liquid brown"></div></div>
+        </div>
+        <h3>บราวน์ชูการ์ ไข่มุก</h3>
+        <div class="price">฿62</div>
+        <p>ซอสบราวน์ชูการ์เคี่ยวเอง หอมคาราเมล</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-art">
+    <div class="blob"></div>
+    <div class="story-cat">🐱☕</div>
+  </div>
+  <div class="story-copy">
+    <span class="eyebrow">เรื่องราวของเรา</span>
+    <h2>จากร้านเล็กๆ สู่แก้วโปรดของใครหลายคน</h2>
+    <p>เริ่มต้นจากความรักในชานมไข่มุก เราคัดสรรวัตถุดิบคุณภาพ เคี่ยวไข่มุกสดใหม่ทุกเช้า เพื่อให้ทุกแก้วที่ส่งถึงมือคุณอร่อยเหมือนชงเอง</p>
+    <p>ทุกรายละเอียดถูกใส่ใจ ตั้งแต่ใบชาไปจนถึงแก้วที่ปิดผนึกอย่างดี เพื่อความสดใหม่ตลอดการเดินทาง</p>
+    <div class="story-stats">
+      <div><b>5+</b><span>ปีแห่งความอร่อย</span></div>
+      <div><b>20k+</b><span>แก้วที่เสิร์ฟแล้ว</span></div>
+      <div><b>4.9★</b><span>คะแนนรีวิว</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="custom">
+    <h2>สั่งทำสูตรเฉพาะของคุณ</h2>
+    <p>ปรับทุกอย่างได้ตามใจ ตั้งแต่ชนิดชา ระดับความหวาน ท็อปปิ้ง ไปจนถึงไซซ์แก้ว</p>
+    <div class="steps">
+      <div class="step"><b>เลือกฐานชา</b><span>ชาดำ ชาเขียว เผือก หรือผลไม้สด</span></div>
+      <div class="step"><b>ปรับความหวาน</b><span>0% ถึง 100% ตามที่คุณชอบ</span></div>
+      <div class="step"><b>เติมท็อปปิ้ง</b><span>ไข่มุก เจลลี่ พุดดิ้ง วุ้นมะพร้าว</span></div>
+      <div class="step"><b>รับแก้วของคุณ</b><span>ชงสดส่งตรงถึงมือภายใน 30 นาที</span></div>
+    </div>
+    <div class="hero-btns" style="justify-content:center; margin-top:36px;">
+      <a href="#contact" class="btn btn-primary">เริ่มสั่งทำแก้วของฉัน</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h4>🧋 ญิ๋งอร ชานมไข่มุก</h4>
+      <p>ชงสดใหม่ทุกแก้ว ส่งตรงถึงมือคุณด้วยใจ<br>เปิดทุกวัน 10:00 - 21:00 น.</p>
+    </div>
+    <div>
+      <h4>เมนู</h4>
+      <ul>
+        <li><a href="#home">หน้าแรก</a></li>
+        <li><a href="#menu">เมนูเครื่องดื่ม</a></li>
+        <li><a href="#story">เรื่องราวของเรา</a></li>
+        <li><a href="#custom">สั่งทำพิเศษ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ติดต่อเรา</h4>
+      <ul>
+        <li>📍 123 ถนนหวานฉ่ำ กรุงเทพฯ</li>
+        <li>📞 099-999-9999</li>
+        <li>✉️ hello@yingorn.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 ญิ๋งอร ชานมไข่มุก. สงวนลิขสิทธิ์ทุกประการ</div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navList = document.getElementById('navList');
+  navToggle.addEventListener('click', () => navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navList.classList.remove('open');
+    navList.querySelectorAll('a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+  }));
+</script>
+
+</body>
+</html>
